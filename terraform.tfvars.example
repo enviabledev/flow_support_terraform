@@ -1,0 +1,26 @@
+# ============================================================================
+# Copy to terraform.tfvars and fill in your values
+# NEVER commit terraform.tfvars to git
+# ============================================================================
+
+aws_region = "eu-west-1"
+
+# SSH key pair -- create one first:
+#   aws ec2 create-key-pair --key-name enviable-key --query 'KeyMaterial' --output text > ~/.ssh/enviable-key.pem
+#   chmod 400 ~/.ssh/enviable-key.pem
+ssh_key_name = "enviable-key"
+
+# Your IP for SSH access (find it at whatismyip.com, add /32 at the end)
+your_ip = "YOUR_IP_HERE/32"
+
+# Twilio (from console.twilio.com)
+twilio_account_sid     = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+twilio_auth_token      = "your_auth_token"
+twilio_whatsapp_number = "whatsapp:+2348133629929"
+
+# Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+jwt_secret  = "paste_generated_value_here"
+db_password = "pick_a_strong_password_here"
+
+# Cost: ~$7/month (or $0 if free tier eligible)
+instance_type = "t4g.micro"
